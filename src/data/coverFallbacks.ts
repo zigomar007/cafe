@@ -21,6 +21,14 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
     url: repositoryCover('Waiting.2.jpg'),
   },
   {
+    names: ['Avant-Minuit', 'avantminuit', 'dj dali'],
+    url: repositoryCover('Avant-Minuit !.jpg'),
+  },
+{
+    names: ['Rai - Pop Non Stop', 'raipopnonStop', 'dj dali'],
+    url: repositoryCover('Rai - Pop Non Stop.jpg'),
+  },
+  {
     names: ['نوّار عشيّة', 'nawar achia'],
     url: repositoryCover('نوّار عشيّة (الحلقة 1) (Replay).jpg'),
   },
