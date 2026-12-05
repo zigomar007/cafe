@@ -13,6 +13,14 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
     url: repositoryCover('Destination POP (épisode 1).jpg'),
   },
   {
+    names: ['Waiting.1', 'Waiting1', 'dj dali'],
+    url: repositoryCover('Waiting.1.jpg'),
+  },
+{
+    names: ['Waiting.2', 'Waiting2', 'dj dali'],
+    url: repositoryCover('Waiting.2.jpg'),
+  },
+  {
     names: ['نوّار عشيّة', 'nawar achia'],
     url: repositoryCover('نوّار عشيّة (الحلقة 1) (Replay).jpg'),
   },
