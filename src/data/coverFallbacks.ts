@@ -28,6 +28,10 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
     names: ['la 21 heure', 'la 21 heures'],
     url: repositoryCover('La 21 Heure (musique non stop).jpg'),
   },
+{
+    names: ['La 20 Heure (musique non stop)', 'la 20 heures'],
+    url: repositoryCover('La 20 Heure (musique non stop).jpg'),
+  },
   {
     names: [
       "le monde est plus petit qu'on le croit",
