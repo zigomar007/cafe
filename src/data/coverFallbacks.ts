@@ -44,7 +44,7 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
   names: ['la 3 heure', 'la 3 heures'],
   url: repositoryCover('La 3 Heure (musique non stop).jpg'),
 },
-  {
+   {
     names: ['la 21 heure', 'la 21 heures'],
     url: repositoryCover('La 21 Heure (musique non stop).jpg'),
   },
@@ -53,16 +53,13 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
     url: repositoryCover('La 20 Heure (musique non stop).jpg'),
   },
   {
-    names: [
-      "le monde est plus petit qu'on le croit",
-      "monde est plus petit qu'on le croit",
-      'dj panjit bhaskar',
-    ],
-    url: repositoryCover("Le monde est plus petit qu'on le croit ! (Replay) (2).jpg"),
+    names: ['le monde est plus petit qu'on le croit','monde est plus petit qu'on le croit', 'dj panjit bhaskar'],
+    
+    url: repositoryCover('Le monde est plus petit qu'on le croit ! (Replay) (2).jpg'),
   },
   {
-    names: ["l'aventure du jazz", 'aventure du jazz', 'dj lionel'],
-    url: repositoryCover("L'Aventure du Jazz (ép 1) (Replay.jpg"),
+    names: ['l'aventure du jazz', 'aventure du jazz', 'dj lionel'],
+    url: repositoryCover('L'Aventure du Jazz (ép 1) (Replay.jpg'),
   },
   {
     names: ['avant-minuit', 'dj mama g', 'mama g', 'avantminuit'],
