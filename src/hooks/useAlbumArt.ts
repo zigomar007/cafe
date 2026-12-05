@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import { DEFAULT_COVER, getRepositoryCover } from '@/data/coverFallbacks';
 
 interface iTunesResult {
   results: Array<{
-    artworkUrl100: string;
+    artworkUrl100?: string;
     artworkUrl60?: string;
   }>;
 }
@@ -12,26 +13,32 @@ function upscaleArtwork(url: string): string {
 }
 
 export function useAlbumArt(query: string | null): string | null {
-  const [art, setArt] = useState<string | null>(null);
+  const repositoryFallback = query ? getRepositoryCover(query) : null;
+  const [art, setArt] = useState<string | null>(repositoryFallback ?? DEFAULT_COVER);
 
   useEffect(() => {
     if (!query) {
-      setArt(null);
+      setArt(DEFAULT_COVER);
       return;
     }
+
     let cancelled = false;
-    setArt(null);
+    const fallback = getRepositoryCover(query) ?? DEFAULT_COVER;
+    setArt(fallback);
+
     fetch(
-      `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&limit=1&entity=song`
+      `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&limit=1&entity=song`,
     )
-      .then((r) => r.json() as Promise<iTunesResult>)
+      .then((response) => response.json() as Promise<iTunesResult>)
       .then((data) => {
         if (cancelled) return;
-        if (data.results && data.results.length > 0) {
-          setArt(upscaleArtwork(data.results[0].artworkUrl100));
-        }
+        const artwork = data.results?.[0]?.artworkUrl100 ?? data.results?.[0]?.artworkUrl60;
+        setArt(artwork ? upscaleArtwork(artwork) : fallback);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!cancelled) setArt(fallback);
+      });
+
     return () => {
       cancelled = true;
     };

@@ -5,9 +5,7 @@ import { Playlist } from '@/components/Playlist';
 import { SocialLinks } from '@/components/SocialLinks';
 import { Radio } from 'lucide-react';
 
-// Audio stream: surfernetwork auto-redirects to a fresh-token URL on each connect
 const STREAM_URL = 'https://stream.surfernetwork.com/t6arvo56ldlvv';
-// Zeno.fm mount point for live metadata (now-playing titles via SSE)
 const MOUNT_POINT = 't6arvo56ldlvv';
 
 function App() {
@@ -17,7 +15,7 @@ function App() {
       ? `${current.artist} ${current.title}`
       : current.title
     : null;
-  const albumArt = useAlbumArt(current ? currentQuery : null);
+  const albumArt = useAlbumArt(currentQuery);
 
   const currentDisplay = current
     ? current.artist
@@ -27,7 +25,6 @@ function App() {
 
   return (
     <div className="relative min-h-screen bg-stone-950 text-white overflow-x-hidden">
-      {/* Animated blurred backdrop from album art */}
       <div className="fixed inset-0 -z-10 overflow-hidden">
         <div
           className="absolute inset-0 transition-opacity duration-1000"
@@ -43,7 +40,6 @@ function App() {
         <div className="absolute inset-0 bg-gradient-to-b from-stone-950/80 via-stone-950/70 to-stone-950" />
       </div>
 
-      {/* Header */}
       <header className="sticky top-0 z-40 backdrop-blur-md bg-stone-950/60 border-b border-white/5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -59,39 +55,32 @@ function App() {
         </div>
       </header>
 
-      {/* Main content */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-          {/* Player column */}
           <section className="lg:sticky lg:top-24 flex flex-col items-center">
             <div className="w-full rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-sm p-8 sm:p-12">
               <RadioPlayer
                 streamUrl={STREAM_URL}
                 currentTitle={currentDisplay}
+                currentArt={albumArt}
                 isLive={isLive}
               />
             </div>
-
-            {/* Social row under player */}
             <div className="mt-6 flex flex-col items-center gap-3">
               <p className="text-xs text-stone-500 uppercase tracking-widest">Suivez-nous</p>
               <SocialLinks />
             </div>
           </section>
 
-          {/* Playlist column */}
           <section className="rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-sm p-6 sm:p-8">
             <Playlist current={current} history={history} />
           </section>
         </div>
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-white/5 mt-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-stone-500 text-center sm:text-left">
-            &copy; {new Date().getFullYear()} Radio ZIGOMAR FM &mdash; Tous droits réservés
-          </p>
+          <p className="text-xs text-stone-500 text-center sm:text-left">&copy; {new Date().getFullYear()} Radio ZIGOMAR FM &mdash; Tous droits réservés</p>
           <SocialLinks className="scale-90" />
         </div>
       </footer>

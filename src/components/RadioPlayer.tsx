@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Play, Pause, Volume2, VolumeX, Radio, Loader2 } from 'lucide-react';
+import { DEFAULT_COVER } from '@/data/coverFallbacks';
 
 interface RadioPlayerProps {
   streamUrl: string;
   currentTitle: string;
+  currentArt?: string | null;
   isLive: boolean;
 }
 
-export function RadioPlayer({ streamUrl, currentTitle, isLive }: RadioPlayerProps) {
+export function RadioPlayer({ streamUrl, currentTitle, currentArt, isLive }: RadioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -52,9 +54,7 @@ export function RadioPlayer({ streamUrl, currentTitle, isLive }: RadioPlayerProp
     } else {
       setIsLoading(true);
       audio.volume = muted ? 0 : volume;
-      audio.play().catch(() => {
-        setIsLoading(false);
-      });
+      audio.play().catch(() => setIsLoading(false));
     }
   }, [isPlaying, volume, muted]);
 
@@ -73,43 +73,48 @@ export function RadioPlayer({ streamUrl, currentTitle, isLive }: RadioPlayerProp
     }
   }, [muted, volume, prevVolume]);
 
-  const changeVolume = useCallback((v: number) => {
-    setVolume(v);
+  const changeVolume = useCallback((value: number) => {
+    setVolume(value);
     setMuted(false);
     const audio = audioRef.current;
     if (audio) {
-      audio.volume = v;
+      audio.volume = value;
       audio.muted = false;
     }
   }, []);
 
   return (
     <div className="flex flex-col items-center gap-6 select-none">
-      {/* Visualizer / Album blur backdrop */}
       <div className="relative w-48 h-48 sm:w-56 sm:h-56">
-        {/* Pulsing rings when live */}
         {isPlaying && (
           <>
             <span className="absolute inset-0 rounded-full bg-amber-500/20 animate-ping-slow" />
             <span className="absolute -inset-3 rounded-full border border-amber-500/15 animate-pulse" />
           </>
         )}
-        <button
-          onClick={togglePlay}
-          aria-label={isPlaying ? 'Pause' : 'Play'}
-          className="relative z-10 w-full h-full rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-2xl shadow-amber-900/50 transition-transform hover:scale-105 active:scale-95"
-        >
-          {isLoading ? (
-            <Loader2 className="w-20 h-20 text-white animate-spin" strokeWidth={1.5} />
-          ) : isPlaying ? (
-            <Pause className="w-20 h-20 text-white" strokeWidth={1.5} />
-          ) : (
-            <Play className="w-20 h-20 text-white ml-2" strokeWidth={1.5} />
-          )}
-        </button>
+        <div className="relative z-10 w-full h-full rounded-full overflow-hidden border-4 border-amber-500/40 shadow-2xl shadow-amber-900/50 bg-stone-800">
+          <img
+            src={currentArt || DEFAULT_COVER}
+            alt="Pochette du titre en cours"
+            className="w-full h-full object-cover"
+            onError={(event) => { event.currentTarget.src = DEFAULT_COVER; }}
+          />
+          <button
+            onClick={togglePlay}
+            aria-label={isPlaying ? 'Pause' : 'Play'}
+            className="absolute inset-0 flex items-center justify-center bg-black/25 hover:bg-black/40 transition-colors"
+          >
+            {isLoading ? (
+              <Loader2 className="w-20 h-20 text-white animate-spin" strokeWidth={1.5} />
+            ) : isPlaying ? (
+              <Pause className="w-20 h-20 text-white" strokeWidth={1.5} />
+            ) : (
+              <Play className="w-20 h-20 text-white ml-2" strokeWidth={1.5} />
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Live badge + Now playing */}
       <div className="text-center max-w-md px-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/90 text-white text-xs font-bold tracking-widest uppercase mb-3">
           <span className={`w-2 h-2 rounded-full bg-white ${isLive ? 'animate-pulse' : ''}`} />
@@ -124,18 +129,9 @@ export function RadioPlayer({ streamUrl, currentTitle, isLive }: RadioPlayerProp
         </p>
       </div>
 
-      {/* Volume control */}
       <div className="flex items-center gap-3 w-full max-w-xs">
-        <button
-          onClick={toggleMute}
-          aria-label={muted ? 'Unmute' : 'Mute'}
-          className="text-amber-300 hover:text-white transition-colors"
-        >
-          {muted || volume === 0 ? (
-            <VolumeX className="w-5 h-5" />
-          ) : (
-            <Volume2 className="w-5 h-5" />
-          )}
+        <button onClick={toggleMute} aria-label={muted ? 'Unmute' : 'Mute'} className="text-amber-300 hover:text-white transition-colors">
+          {muted || volume === 0 ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
         </button>
         <input
           type="range"
@@ -143,7 +139,7 @@ export function RadioPlayer({ streamUrl, currentTitle, isLive }: RadioPlayerProp
           max={1}
           step={0.01}
           value={muted ? 0 : volume}
-          onChange={(e) => changeVolume(parseFloat(e.target.value))}
+          onChange={(event) => changeVolume(parseFloat(event.target.value))}
           aria-label="Volume"
           className="flex-1 h-1.5 rounded-full appearance-none cursor-pointer bg-white/20 accent-amber-500"
         />

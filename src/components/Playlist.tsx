@@ -4,13 +4,12 @@ import type { Track } from '@/hooks/useRadioMetadata';
 
 interface PlaylistItemProps {
   track: Track;
-  index: number;
   isCurrent?: boolean;
 }
 
 function formatTimeAgo(date: Date): string {
   const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
-  if (seconds < 60) return 'à l\'instant';
+  if (seconds < 60) return "à l'instant";
   const minutes = Math.floor(seconds / 60);
   if (minutes < 60) return `il y a ${minutes} min`;
   const hours = Math.floor(minutes / 60);
@@ -19,10 +18,9 @@ function formatTimeAgo(date: Date): string {
   return `il y a ${days} j`;
 }
 
-function PlaylistRow({ track, index, isCurrent }: PlaylistItemProps) {
+function PlaylistRow({ track, isCurrent }: PlaylistItemProps) {
   const query = track.artist ? `${track.artist} ${track.title}` : track.title;
-  const art = useAlbumArt(isCurrent ? null : query);
-  const displayArt = isCurrent ? null : art;
+  const art = useAlbumArt(query);
 
   return (
     <li
@@ -32,14 +30,16 @@ function PlaylistRow({ track, index, isCurrent }: PlaylistItemProps) {
           : 'bg-white/[0.03] hover:bg-white/[0.06] border border-transparent'
       }`}
     >
-      {/* Cover art */}
       <div className="relative flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden bg-stone-800 flex items-center justify-center">
-        {displayArt ? (
+        {art ? (
           <img
-            src={displayArt}
+            src={art}
             alt=""
             className="w-full h-full object-cover"
             loading="lazy"
+            onError={(event) => {
+              event.currentTarget.style.display = 'none';
+            }}
           />
         ) : (
           <Music2 className="w-5 h-5 text-stone-600" />
@@ -55,7 +55,6 @@ function PlaylistRow({ track, index, isCurrent }: PlaylistItemProps) {
         )}
       </div>
 
-      {/* Track info */}
       <div className="flex-1 min-w-0">
         <p className={`truncate text-sm sm:text-base font-medium ${isCurrent ? 'text-amber-300' : 'text-white'}`}>
           {track.title || track.raw}
@@ -65,10 +64,9 @@ function PlaylistRow({ track, index, isCurrent }: PlaylistItemProps) {
         </p>
       </div>
 
-      {/* Timestamp */}
       <div className="flex-shrink-0 text-right">
         <span className="text-[10px] sm:text-xs text-stone-500 whitespace-nowrap">
-          {isCurrent ? "En cours" : formatTimeAgo(track.startedAt)}
+          {isCurrent ? 'En cours' : formatTimeAgo(track.startedAt)}
         </span>
       </div>
     </li>
@@ -88,7 +86,7 @@ export function Playlist({ current, history }: PlaylistProps) {
       <div className="flex items-center justify-between mb-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-white">Titres récents</h2>
-          <p className="text-sm text-stone-400">Playlist en direct &middot; 7 derniers jours</p>
+          <p className="text-sm text-stone-400">Playlist en direct · 7 derniers jours</p>
         </div>
         <span className="text-xs text-stone-500">{allTracks.length} titre{allTracks.length !== 1 ? 's' : ''}</span>
       </div>
@@ -105,7 +103,6 @@ export function Playlist({ current, history }: PlaylistProps) {
               <PlaylistRow
                 key={`${track.startedAt.getTime()}-${i}`}
                 track={track}
-                index={i}
                 isCurrent={i === 0 && current !== null}
               />
             ))}
