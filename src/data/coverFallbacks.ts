@@ -20,9 +20,13 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
     names: ['les nuits latino on air', 'les nuits latino', 'lesnuitslatinoonair'],
     url: repositoryCover('Les Nuits Latino On air.jpg'),
   },
-  {
+ {
   names: ['the album', 'the album -2-', 'dj milo santoro', 'milo santoro'],
   url: repositoryCover('The Album -2-.jpg'),
+},
+{
+  names: ['la 3 heure', 'la 3 heures'],
+  url: repositoryCover('La 3 Heure (musique non stop).jpg'),
 },
   {
     names: ['la 21 heure', 'la 21 heures'],
