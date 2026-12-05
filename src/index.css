@@ -48,7 +48,7 @@
   0%, 100% { height: 50%; }
   50% { height: 90%; }
 }
-#root {background-image:url('./Replay.jpg');}
+
 .animate-eq1 { animation: eq1 0.8s ease-in-out infinite; }
 .animate-eq2 { animation: eq2 0.7s ease-in-out infinite; }
 .animate-eq3 { animation: eq3 0.9s ease-in-out infinite; }
