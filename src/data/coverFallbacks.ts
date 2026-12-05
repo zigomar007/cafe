@@ -1,10 +1,16 @@
 const REPOSITORY_COVER_BASE =
+  'https://raw.githubusercontent.com/zigomar007/cafe/main/pochettes';
+
+const PUBLIC_COVER_BASE =
   'https://raw.githubusercontent.com/zigomar007/cafe/main/public/covers';
 
 const repositoryCover = (filename: string) =>
   `${REPOSITORY_COVER_BASE}/${encodeURIComponent(filename)}`;
 
-export const DEFAULT_COVER = repositoryCover('radio-zigomar.svg');
+const publicCover = (filename: string) =>
+  `${PUBLIC_COVER_BASE}/${encodeURIComponent(filename)}`;
+
+export const DEFAULT_COVER = publicCover('radio-zigomar.svg');
 
 const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
   {
@@ -12,7 +18,7 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
     url: repositoryCover('Destination POP (épisode 1).jpg'),
   },
   {
-    names: ['نوّار عشيّة', 'nawar achia', 'dj dali'],
+    names: ['نوّار عشيّة', 'nawar achia'],
     url: repositoryCover('نوّار عشيّة (الحلقة 1) (Replay).jpg'),
   },
   {
@@ -20,7 +26,7 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
     url: repositoryCover('Les Nuits Latino On air.jpg'),
   },
   {
-    names: ['la 21 heure', 'la 21 heures', 'dj dali'],
+    names: ['la 21 heure', 'la 21 heures'],
     url: repositoryCover('La 21 Heure (musique non stop).jpg'),
   },
   {
@@ -29,7 +35,7 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
       "monde est plus petit qu'on le croit",
       'dj panjit bhaskar',
     ],
-    url: repositoryCover("Le monde est plus petit qu'on le croit ! (Replay).jpg"),
+    url: repositoryCover("Le monde est plus petit qu'on le croit ! (Replay) (2).jpg"),
   },
   {
     names: ["l'aventure du jazz", 'aventure du jazz', 'dj lionel'],
@@ -41,7 +47,7 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
   },
   {
     names: ['chronique', 'format intime', 'radio zigomar', 'zigomar fm'],
-    url: repositoryCover('chroniques-zigomar.svg'),
+    url: publicCover('chroniques-zigomar.svg'),
   },
 ];
 
@@ -56,6 +62,7 @@ function normalize(value: string) {
 
 export function getRepositoryCover(query: string): string | null {
   const normalizedQuery = normalize(query);
+
   return (
     PROGRAM_COVERS.find(({ names }) =>
       names.some((name) => normalizedQuery.includes(normalize(name))),
