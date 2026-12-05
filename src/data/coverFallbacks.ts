@@ -1,6 +1,6 @@
 
 const REPOSITORY_COVER_BASE =
-  'https://raw.githubusercontent.com/zigomar007/cafe/main/pochettes';
+  'https://github.com/zigomar007/cafe/tree/main/pochettes';
 
 const repositoryCover = (filename: string) =>
   `${REPOSITORY_COVER_BASE}/${encodeURIComponent(filename)}`;
