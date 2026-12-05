@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { DEFAULT_COVER, getRepositoryCover } from '@/data/coverFallbacks';
 
@@ -13,8 +14,7 @@ function upscaleArtwork(url: string): string {
 }
 
 export function useAlbumArt(query: string | null): string | null {
-  const repositoryFallback = query ? getRepositoryCover(query) : null;
-  const [art, setArt] = useState<string | null>(repositoryFallback ?? DEFAULT_COVER);
+  const [art, setArt] = useState<string | null>(DEFAULT_COVER);
 
   useEffect(() => {
     if (!query) {
@@ -23,20 +23,39 @@ export function useAlbumArt(query: string | null): string | null {
     }
 
     let cancelled = false;
-    const fallback = getRepositoryCover(query) ?? DEFAULT_COVER;
-    setArt(fallback);
 
+    // 1. Vérifier d'abord la bibliothèque officielle Zigomar
+    const customCover = getRepositoryCover(query);
+
+    // 2. Si une pochette Zigomar existe, elle est prioritaire
+    if (customCover) {
+      setArt(customCover);
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    // 3. Sinon, utiliser l'image par défaut pendant la recherche
+    setArt(DEFAULT_COVER);
+
+    // 4. Recherche Internet uniquement pour les autres titres
     fetch(
       `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&limit=1&entity=song`,
     )
       .then((response) => response.json() as Promise<iTunesResult>)
       .then((data) => {
         if (cancelled) return;
-        const artwork = data.results?.[0]?.artworkUrl100 ?? data.results?.[0]?.artworkUrl60;
-        setArt(artwork ? upscaleArtwork(artwork) : fallback);
+
+        const artwork =
+          data.results?.[0]?.artworkUrl100 ??
+          data.results?.[0]?.artworkUrl60;
+
+        setArt(artwork ? upscaleArtwork(artwork) : DEFAULT_COVER);
       })
       .catch(() => {
-        if (!cancelled) setArt(fallback);
+        if (!cancelled) {
+          setArt(DEFAULT_COVER);
+        }
       });
 
     return () => {
