@@ -1,16 +1,11 @@
+
 const REPOSITORY_COVER_BASE =
   'https://raw.githubusercontent.com/zigomar007/cafe/main/pochettes';
-
-const PUBLIC_COVER_BASE =
-  'https://raw.githubusercontent.com/zigomar007/cafe/main/public/covers';
 
 const repositoryCover = (filename: string) =>
   `${REPOSITORY_COVER_BASE}/${encodeURIComponent(filename)}`;
 
-const publicCover = (filename: string) =>
-  `${PUBLIC_COVER_BASE}/${encodeURIComponent(filename)}`;
-
-export const DEFAULT_COVER = publicCover('radio-zigomar.svg');
+export const DEFAULT_COVER = repositoryCover('zigomar.jpg');
 
 const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
   {
@@ -44,10 +39,6 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
   {
     names: ['avant-minuit', 'dj mama g', 'mama g', 'avantminuit'],
     url: repositoryCover('Avant-Minuit !.jpg'),
-  },
-  {
-    names: ['chronique', 'format intime', 'radio zigomar', 'zigomar fm'],
-    url: publicCover('chroniques-zigomar.svg'),
   },
 ];
 
