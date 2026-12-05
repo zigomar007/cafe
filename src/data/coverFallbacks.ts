@@ -1,5 +1,7 @@
 const REPOSITORY_COVER_BASE =
   'https://raw.githubusercontent.com/zigomar007/cafe/main/public/covers';
+const repositoryCover = (filename: string) =>
+  `${REPOSITORY_COVER_BASE}/${encodeURIComponent(filename)}`;
 
 export const DEFAULT_COVER = `${REPOSITORY_COVER_BASE}/radio-zigomar.svg`;
 
@@ -17,7 +19,16 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
     url: `${REPOSITORY_COVER_BASE}/bistrot-de-zigomar.svg`,
   },
   {
-    names: ['chronique', 'format intime', 'radio zigomar', 'zigomar fm'],
+    names: ['dj mama g', 'mama g', 'la route du silence'],
+    url: repositoryCover('La Route du Silence.jpg'),
+  },
+  {
+    names: [
+      'chronique',
+      'format intime',
+      'radio zigomar',
+      'zigomar fm',
+    ],
     url: `${REPOSITORY_COVER_BASE}/chroniques-zigomar.svg`,
   },
 ];
