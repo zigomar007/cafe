@@ -13,7 +13,8 @@ function upscaleArtwork(url: string): string {
 }
 
 export function useAlbumArt(query: string | null): string | null {
-  const [art, setArt] = useState<string | null>(DEFAULT_COVER);
+  const repositoryFallback = query ? getRepositoryCover(query) : null;
+  const [art, setArt] = useState<string | null>(repositoryFallback ?? DEFAULT_COVER);
 
   useEffect(() => {
     if (!query) {
@@ -22,19 +23,8 @@ export function useAlbumArt(query: string | null): string | null {
     }
 
     let cancelled = false;
-
-    // Priorité aux pochettes officielles de Radio Zigomar
-    const customCover = getRepositoryCover(query);
-
-    if (customCover) {
-      setArt(customCover);
-      return () => {
-        cancelled = true;
-      };
-    }
-
-    // Recherche Internet uniquement si aucune pochette Zigomar n'existe
-    setArt(DEFAULT_COVER);
+    const fallback = getRepositoryCover(query) ?? DEFAULT_COVER;
+    setArt(fallback);
 
     fetch(
       `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&limit=1&entity=song`,
@@ -42,15 +32,11 @@ export function useAlbumArt(query: string | null): string | null {
       .then((response) => response.json() as Promise<iTunesResult>)
       .then((data) => {
         if (cancelled) return;
-
-        const artwork =
-          data.results?.[0]?.artworkUrl100 ??
-          data.results?.[0]?.artworkUrl60;
-
-        setArt(artwork ? upscaleArtwork(artwork) : DEFAULT_COVER);
+        const artwork = data.results?.[0]?.artworkUrl100 ?? data.results?.[0]?.artworkUrl60;
+        setArt(artwork ? upscaleArtwork(artwork) : fallback);
       })
       .catch(() => {
-        if (!cancelled) setArt(DEFAULT_COVER);
+        if (!cancelled) setArt(fallback);
       });
 
     return () => {
