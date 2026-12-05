@@ -1,17 +1,10 @@
-const REPOSITORY_COVER_BASE =
-  'https://raw.githubusercontent.com/zigomar007/cafe/main/public/covers';
-const repositoryCover = (filename: string) =>
-  `${REPOSITORY_COVER_BASE}/${encodeURIComponent(filename)}`;
-
-export const DEFAULT_COVER = `${REPOSITORY_COVER_BASE}/radio-zigomar.svg`;
-
-const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
+[
 {
     names: ['destination pop', 'destinationpop', 'dj clara nova'],
     url: `${REPOSITORY_COVER_BASE}/Destination%20POP%20(%C3%A9pisode%201).jpg`,
   },
   {
-    names: [نوّار عشيّ', 'ة'ا', 'nawar achia', 'dj dali'],
+    names: ['نوّار عشيّة', 'nawar achia', 'dj dali'],
     url: `${REPOSITORY_COVER_BASE}/%D9%86%D9%88%D9%91%D8%A7%D8%B1%20%D8%B9%D8%B4%D9%8A%D9%91%D8%A9%20(%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%201)%20(Replay).jpg`,
   },
   {
