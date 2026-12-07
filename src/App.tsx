@@ -3,19 +3,21 @@ import { useAlbumArt } from '@/hooks/useAlbumArt';
 import { RadioPlayer } from '@/components/RadioPlayer';
 import { Playlist } from '@/components/Playlist';
 import { SocialLinks } from '@/components/SocialLinks';
+import { DEFAULT_COVER, getRepositoryCover } from '@/data/coverFallbacks';
 import { Radio } from 'lucide-react';
 
 const STREAM_URL = 'https://stream.surfernetwork.com/t6arvo56ldlvv';
 const MOUNT_POINT = 't6arvo56ldlvv';
 
 function App() {
-  const { current, history, isLive } = useRadioMetadata(MOUNT_POINT, 20);
+  const { current, history, isLive } = useRadioMetadata(MOUNT_POINT, 9);
   const currentQuery = current
     ? current.artist
       ? `${current.artist} ${current.title}`
       : current.title
     : null;
   const albumArt = useAlbumArt(currentQuery);
+  const fallbackArt = currentQuery ? getRepositoryCover(currentQuery) ?? DEFAULT_COVER : DEFAULT_COVER;
 
   const currentDisplay = current
     ? current.artist
@@ -57,14 +59,18 @@ function App() {
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-          <section className="lg:sticky lg:top-24 flex flex-col items-center">
+          <section className="lg:col-span-2 max-w-4xl w-full mx-auto flex flex-col items-center">
             <div className="w-full rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-sm p-8 sm:p-12">
               <RadioPlayer
                 streamUrl={STREAM_URL}
                 currentTitle={currentDisplay}
                 currentArt={albumArt}
+                fallbackArt={fallbackArt}
                 isLive={isLive}
               />
+              <div className="mt-8 w-full border-t border-white/10 pt-8">
+                <Playlist current={null} history={history} />
+              </div>
             </div>
             <div className="mt-6 flex flex-col items-center gap-3">
               <p className="text-xs text-stone-500 uppercase tracking-widest">Suivez-nous</p>
@@ -72,9 +78,6 @@ function App() {
             </div>
           </section>
 
-          <section className="rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-sm p-6 sm:p-8">
-            <Playlist current={current} history={history} />
-          </section>
         </div>
       </main>
 

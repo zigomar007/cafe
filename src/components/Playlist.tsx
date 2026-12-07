@@ -1,4 +1,5 @@
 import { useAlbumArt } from '@/hooks/useAlbumArt';
+import { DEFAULT_COVER, getRepositoryCover } from '@/data/coverFallbacks';
 import { Music2 } from 'lucide-react';
 import type { Track } from '@/hooks/useRadioMetadata';
 
@@ -21,6 +22,7 @@ function formatTimeAgo(date: Date): string {
 function PlaylistRow({ track, isCurrent }: PlaylistItemProps) {
   const query = track.artist ? `${track.artist} ${track.title}` : track.title;
   const art = useAlbumArt(query);
+  const fallbackArt = getRepositoryCover(query) ?? DEFAULT_COVER;
 
   return (
     <li
@@ -38,7 +40,11 @@ function PlaylistRow({ track, isCurrent }: PlaylistItemProps) {
             className="w-full h-full object-cover"
             loading="lazy"
             onError={(event) => {
-              event.currentTarget.style.display = 'none';
+              if (event.currentTarget.src !== fallbackArt) {
+                event.currentTarget.src = fallbackArt;
+              } else {
+                event.currentTarget.style.display = 'none';
+              }
             }}
           />
         ) : (
@@ -85,8 +91,8 @@ export function Playlist({ current, history }: PlaylistProps) {
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-white">Titres récents</h2>
-          <p className="text-sm text-stone-400">Playlist en direct · 7 derniers jours</p>
+          <h2 className="text-xl sm:text-2xl font-bold text-white">Titres précédents</h2>
+          <p className="text-sm text-stone-400">Les 9 derniers titres diffusés</p>
         </div>
         <span className="text-xs text-stone-500">{allTracks.length} titre{allTracks.length !== 1 ? 's' : ''}</span>
       </div>

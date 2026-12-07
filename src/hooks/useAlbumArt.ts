@@ -24,21 +24,14 @@ export function useAlbumArt(query: string | null): string | null {
 
     let cancelled = false;
 
-    // 1. Vérifier d'abord la bibliothèque officielle Zigomar
-    const customCover = getRepositoryCover(query);
+    // Le dépôt cafe/pochettes est le dernier recours si les sources internet
+    // ne renvoient pas de pochette pour le titre demandé.
+    const repositoryCover = getRepositoryCover(query) ?? DEFAULT_COVER;
 
-    // 2. Si une pochette Zigomar existe, elle est prioritaire
-    if (customCover) {
-      setArt(customCover);
-      return () => {
-        cancelled = true;
-      };
-    }
-
-    // 3. Sinon, utiliser l'image par défaut pendant la recherche
+    // Utiliser l'image par défaut pendant la recherche internet.
     setArt(DEFAULT_COVER);
 
-    // 4. Recherche Internet uniquement pour les autres titres
+    // Les sources internet habituelles sont prioritaires.
     fetch(
       `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&limit=1&entity=song`,
     )
@@ -50,11 +43,11 @@ export function useAlbumArt(query: string | null): string | null {
           data.results?.[0]?.artworkUrl100 ??
           data.results?.[0]?.artworkUrl60;
 
-        setArt(artwork ? upscaleArtwork(artwork) : DEFAULT_COVER);
+        setArt(artwork ? upscaleArtwork(artwork) : repositoryCover);
       })
       .catch(() => {
         if (!cancelled) {
-          setArt(DEFAULT_COVER);
+          setArt(repositoryCover);
         }
       });
 

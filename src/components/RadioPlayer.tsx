@@ -6,10 +6,11 @@ interface RadioPlayerProps {
   streamUrl: string;
   currentTitle: string;
   currentArt?: string | null;
+  fallbackArt?: string;
   isLive: boolean;
 }
 
-export function RadioPlayer({ streamUrl, currentTitle, currentArt, isLive }: RadioPlayerProps) {
+export function RadioPlayer({ streamUrl, currentTitle, currentArt, fallbackArt = DEFAULT_COVER, isLive }: RadioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -97,7 +98,13 @@ export function RadioPlayer({ streamUrl, currentTitle, currentArt, isLive }: Rad
             src={currentArt || DEFAULT_COVER}
             alt="Pochette du titre en cours"
             className="w-full h-full object-cover"
-            onError={(event) => { event.currentTarget.src = DEFAULT_COVER; }}
+            onError={(event) => {
+              if (event.currentTarget.src !== fallbackArt) {
+                event.currentTarget.src = fallbackArt;
+              } else {
+                event.currentTarget.src = DEFAULT_COVER;
+              }
+            }}
           />
           <button
             onClick={togglePlay}
