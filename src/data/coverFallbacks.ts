@@ -57,10 +57,10 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
       "monde est plus petit qu'on le croit",
       "dj panjit bhaskar",
     ],
-    url: repositoryCover("Le monde est plus petit qu'on le croit ! (Replay) (2).jpg"),
+    url: repositoryCover("Le monde est plus petit quon le croit ! (Replay) (2).jpg"),
   },
   {
-    names: ["l'aventure du jazz", "aventure du jazz", "dj lionel"],
+    names: ["laventure du jazz", "aventure du jazz", "dj lionel"],
     url: repositoryCover("L'Aventure du Jazz (ép 1) (Replay.jpg"),
   },
 ];
