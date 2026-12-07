@@ -61,7 +61,7 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
   },
   {
     names: ["laventure du jazz", "aventure du jazz", "dj lionel"],
-    url: repositoryCover("L'Aventure du Jazz (ép 1) (Replay.jpg"),
+    url: repositoryCover("LAventure du Jazz (ép 1) (Replay.jpg"),
   },
 ];
 
