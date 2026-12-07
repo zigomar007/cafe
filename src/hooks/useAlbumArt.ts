@@ -13,10 +13,15 @@ function upscaleArtwork(url: string): string {
   return url.replace('100x100', '600x600').replace('60x60', '600x600');
 }
 
-export function useAlbumArt(query: string | null): string | null {
-  const [art, setArt] = useState<string | null>(DEFAULT_COVER);
+export function useAlbumArt(query: string | null, preferredArt: string | null = null): string | null {
+  const [art, setArt] = useState<string | null>(preferredArt ?? DEFAULT_COVER);
 
   useEffect(() => {
+    if (preferredArt) {
+      setArt(preferredArt);
+      return;
+    }
+
     if (!query) {
       setArt(DEFAULT_COVER);
       return;
@@ -54,7 +59,7 @@ export function useAlbumArt(query: string | null): string | null {
     return () => {
       cancelled = true;
     };
-  }, [query]);
+  }, [query, preferredArt]);
 
   return art;
 }

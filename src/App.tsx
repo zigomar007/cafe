@@ -16,7 +16,7 @@ function App() {
       ? `${current.artist} ${current.title}`
       : current.title
     : null;
-  const albumArt = useAlbumArt(currentQuery);
+  const albumArt = useAlbumArt(currentQuery, current?.artwork ?? null);
   const fallbackArt = currentQuery ? getRepositoryCover(currentQuery) ?? DEFAULT_COVER : DEFAULT_COVER;
 
   const currentDisplay = current

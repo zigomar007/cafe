@@ -21,7 +21,7 @@ function formatTimeAgo(date: Date): string {
 
 function PlaylistRow({ track, isCurrent }: PlaylistItemProps) {
   const query = track.artist ? `${track.artist} ${track.title}` : track.title;
-  const art = useAlbumArt(query);
+  const art = useAlbumArt(query, track.artwork);
   const fallbackArt = getRepositoryCover(query) ?? DEFAULT_COVER;
 
   return (

@@ -1,9 +1,13 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+
+const PLAYLIST_URL = 'https://api.instant.audio/data/playlist/37/zigomar';
+const POLL_INTERVAL_MS = 60_000;
 
 export interface Track {
   artist: string;
   title: string;
   raw: string;
+  artwork: string | null;
   startedAt: Date;
 }
 
@@ -13,90 +17,69 @@ export interface RadioMetadata {
   isLive: boolean;
 }
 
-function parseStreamTitle(streamTitle: string): { artist: string; title: string } {
-  const raw = streamTitle.trim();
-  if (raw.includes(' - ')) {
-    const [artist, ...rest] = raw.split(' - ');
-    return { artist: artist.trim(), title: rest.join(' - ').trim() };
-  }
-  return { artist: '', title: raw };
+interface InstantAudioTrack {
+  track_artist?: string | null;
+  track_title?: string | null;
+  track_image?: string | null;
+  track_played?: number | null;
+}
+
+function toTrack(item: InstantAudioTrack): Track | null {
+  const artist = item.track_artist?.trim() ?? '';
+  const title = item.track_title?.trim() ?? '';
+  if (!artist && !title) return null;
+
+  return {
+    artist,
+    title,
+    raw: artist && title ? `${artist} - ${title}` : title || artist,
+    artwork: item.track_image?.trim() || null,
+    startedAt: item.track_played
+      ? new Date(item.track_played * 1000)
+      : new Date(),
+  };
 }
 
 /**
- * Connects to the Zeno.fm Metadata API (Server-Sent Events) to receive
- * real-time "now playing" updates. The audio stream is played separately
- * via the RadioPlayer component — this hook only handles metadata.
- *
- * The mountPoint must match the Zeno.fm station ID used for the audio stream.
+ * Reproduit la logique de rz.html : l’API Instant Audio renvoie le titre
+ * courant en première position, puis l’historique de diffusion. La page
+ * d’origine rafraîchit cette playlist toutes les 60 secondes.
  */
 export function useRadioMetadata(
-  mountPoint: string,
-  maxHistory = 20
+  _mountPoint: string,
+  maxHistory = 9,
 ): RadioMetadata {
   const [current, setCurrent] = useState<Track | null>(null);
   const [history, setHistory] = useState<Track[]>([]);
   const [isLive, setIsLive] = useState(false);
-  const currentRef = useRef<Track | null>(null);
 
-  const pushTrack = useCallback(
-    (streamTitle: string) => {
-      const { artist, title } = parseStreamTitle(streamTitle);
-      if (!title && !artist) return;
-      const track: Track = {
-        artist,
-        title,
-        raw: streamTitle.trim(),
-        startedAt: new Date(),
+  const refreshPlaylist = useCallback(async () => {
+    try {
+      const response = await fetch(PLAYLIST_URL, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Playlist HTTP ${response.status}`);
+
+      const payload = (await response.json()) as {
+        result?: InstantAudioTrack[];
       };
-      const prev = currentRef.current;
-      if (prev && prev.raw === track.raw) return; // duplicate
-      currentRef.current = track;
-      setCurrent(track);
-      setHistory((prevHistory) => {
-        const next = prev ? [prev, ...prevHistory] : prevHistory;
-        return next.slice(0, maxHistory);
-      });
-    },
-    [maxHistory]
-  );
+      const tracks = (payload.result ?? [])
+        .map(toTrack)
+        .filter((track): track is Track => track !== null);
 
-  const metadataUrl = `https://api.zeno.fm/mounts/metadata/subscribe/${mountPoint}`;
+      setCurrent(tracks[0] ?? null);
+      setHistory(tracks.slice(1, maxHistory + 1));
+      setIsLive(tracks.length > 0);
+    } catch {
+      // Conserver les derniers titres connus si l’API est temporairement
+      // indisponible, au lieu d’effacer la playlist affichée.
+      setIsLive((wasLive) => wasLive);
+    }
+  }, [maxHistory]);
 
   useEffect(() => {
-    let es: EventSource | null = null;
-    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
-    let receivedData = false;
-
-    const connect = () => {
-      es = new EventSource(metadataUrl);
-      es.addEventListener('message', (event) => {
-        try {
-          const data = JSON.parse(event.data);
-          if (data.streamTitle) {
-            if (!receivedData) {
-              receivedData = true;
-              setIsLive(true);
-            }
-            pushTrack(data.streamTitle);
-          }
-        } catch {
-          // ignore malformed payloads
-        }
-      });
-      es.onerror = () => {
-        es?.close();
-        if (!receivedData) setIsLive(false);
-        reconnectTimer = setTimeout(connect, 5000);
-      };
-    };
-
-    connect();
-
-    return () => {
-      es?.close();
-      if (reconnectTimer) clearTimeout(reconnectTimer);
-    };
-  }, [metadataUrl, pushTrack]);
+    void refreshPlaylist();
+    const interval = window.setInterval(() => void refreshPlaylist(), POLL_INTERVAL_MS);
+    return () => window.clearInterval(interval);
+  }, [refreshPlaylist]);
 
   return { current, history, isLive };
 }
