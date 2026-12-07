@@ -77,9 +77,19 @@ function normalize(value: string) {
 export function getRepositoryCover(query: string): string | null {
   const normalizedQuery = normalize(query);
 
-  return (
-    PROGRAM_COVERS.find(({ names }) =>
-      names.some((name) => normalizedQuery.includes(normalize(name))),
-    )?.url ?? null
-  );
+  let bestMatch: { url: string; length: number } | null = null;
+
+  for (const { names, url } of PROGRAM_COVERS) {
+    for (const name of names) {
+      const normalizedName = normalize(name);
+      if (
+        normalizedQuery.includes(normalizedName) &&
+        (!bestMatch || normalizedName.length > bestMatch.length)
+      ) {
+        bestMatch = { url, length: normalizedName.length };
+      }
+    }
+  }
+
+  return bestMatch?.url ?? null;
 }
