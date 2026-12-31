@@ -15,9 +15,9 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
     names: ["waiting.1", "waiting1", "dj dali"],
     url: repositoryCover("Waiting.1.jpg"),
   },
-  {
-    names: ["waiting.2", "waiting2", "dj dali"],
-    url: repositoryCover("Waiting.2.jpg"),
+   {
+    names: ["ici Barbès", "Ici Barbès", "DJ DALI"],
+    url: repositoryCover("Ici Barbès (Ici Barbès.gif"),
   },
   {
     names: ["avant-minuit", "avantminuit", "dj dali", "dj mama g", "mama g"],
