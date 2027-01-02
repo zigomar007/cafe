@@ -32,7 +32,7 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
     url: repositoryCover("نوّار عشيّة.jpg"),
   },
   {
-    names: ["les nuits latino on air", "les nuits latino", "lesnuitslatinoonair"],
+    names: ["les nuits latino", "les nuits latino", "lesnuitslatino"],
     url: repositoryCover("LesNuitsLatino.jpg"),
   },
   {
@@ -40,20 +40,20 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
     url: repositoryCover("TheAlbum-2-.jpg"),
   },
   {
-    names: ["la 3 heure", "la 3 heures"],
+    names: ["la 3e heure", "la 3e heures"],
     url: repositoryCover("La3Heure.jpg"),
   },
   {
-    names: ["la 21 heure", "la 21 heures"],
+    names: ["la 21e heure", "la 21e heures"],
     url: repositoryCover("La21Heure.jpg"),
   },
   {
-    names: ["la 20 heure", "la 20 heures"],
+    names: ["la 20e heure", "la 20e heures"],
     url: repositoryCover("La20Heure.jpg"),
   },
   {
     names: [
-      "le monde est plus petit qu'on le croit",
+      "le monde est plus petit qu'on ne le croit",
       "monde est plus petit qu'on le croit",
       "dj panjit bhaskar",
     ],
