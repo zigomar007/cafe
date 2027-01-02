@@ -9,7 +9,7 @@ export const DEFAULT_COVER = repositoryCover("zigomar.jpg");
 const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
   {
     names: ["destination pop", "destinationpop", "dj clara nova"],
-    url: repositoryCover("Destination POP (épisode 1).jpg"),
+    url: repositoryCover("DestinationPOPepisode1.jpg"),
   },
   {
     names: ["waiting.1", "waiting1", "dj dali"],
@@ -21,35 +21,35 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
   },
   {
     names: ["avant-minuit", "avantminuit", "dj dali", "dj mama g", "mama g"],
-    url: repositoryCover("Avant-Minuit !.jpg"),
+    url: repositoryCover("Avant-Minuit.jpg"),
   },
   {
     names: ["rai - pop non stop", "raipopnonstop", "dj dali"],
-    url: repositoryCover("Rai - Pop Non Stop.jpg"),
+    url: repositoryCover("Rai-PopNonStop.jpg"),
   },
   {
     names: ["نوّار عشيّة", "nawar achia"],
-    url: repositoryCover("نوّار عشيّة (الحلقة 1) (Replay).jpg"),
+    url: repositoryCover("نوّار عشيّة.jpg"),
   },
   {
     names: ["les nuits latino on air", "les nuits latino", "lesnuitslatinoonair"],
-    url: repositoryCover("Les Nuits Latino On air.jpg"),
+    url: repositoryCover("LesNuitsLatino.jpg"),
   },
   {
     names: ["the album", "the album -2-", "dj milo santoro", "milo santoro"],
-    url: repositoryCover("The Album -2-.jpg"),
+    url: repositoryCover("TheAlbum-2-.jpg"),
   },
   {
     names: ["la 3 heure", "la 3 heures"],
-    url: repositoryCover("La 3 Heure (musique non stop).jpg"),
+    url: repositoryCover("La3Heure.jpg"),
   },
   {
     names: ["la 21 heure", "la 21 heures"],
-    url: repositoryCover("La 21 Heure (musique non stop).jpg"),
+    url: repositoryCover("La21Heure.jpg"),
   },
   {
     names: ["la 20 heure", "la 20 heures"],
-    url: repositoryCover("La 20 Heure (musique non stop).jpg"),
+    url: repositoryCover("La20Heure.jpg"),
   },
   {
     names: [
@@ -57,11 +57,11 @@ const PROGRAM_COVERS: Array<{ names: string[]; url: string }> = [
       "monde est plus petit qu'on le croit",
       "dj panjit bhaskar",
     ],
-    url: repositoryCover("Le monde est plus petit quon le croit ! (Replay) (2).jpg"),
+    url: repositoryCover("Lemondeestpluspetitquonlecroit.jpg"),
   },
   {
     names: ["laventure du jazz", "aventure du jazz", "dj lionel"],
-    url: repositoryCover("LAventure du Jazz (ép 1) (Replay.jpg"),
+    url: repositoryCover("LAventureduJazzEp1.jpg"),
   },
 ];
 
